@@ -1,0 +1,19 @@
+<svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect y="0.845703" width="40" height="40" rx="12" fill="white" fill-opacity="0.1"/>
+<g clip-path="url(#clip0_1395_985)">
+<path d="M14.2612 29.832V31.317" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.522 31.845C19.522 30.4497 18.9677 29.1115 17.9811 28.1249C16.9945 27.1383 15.6563 26.584 14.261 26.584C12.8657 26.584 11.5275 27.1383 10.5409 28.1249C9.55428 29.1115 9 30.4497 9 31.845" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5781 21.2829C10.5781 21.7684 10.6734 22.2492 10.8585 22.6977C11.0436 23.1463 11.3149 23.5538 11.6569 23.8971C11.9988 24.2404 12.4049 24.5127 12.8517 24.6985C13.2985 24.8843 13.7775 24.9799 14.2611 24.9799C14.7448 24.9799 15.2237 24.8843 15.6705 24.6985C16.1174 24.5127 16.5234 24.2404 16.8654 23.8971C17.2074 23.5538 17.4787 23.1463 17.6638 22.6977C17.8489 22.2492 17.9441 21.7684 17.9441 21.2829C17.9441 20.7974 17.8489 20.3167 17.6638 19.8682C17.4787 19.4196 17.2074 19.0121 16.8654 18.6688C16.5234 18.3255 16.1174 18.0531 15.6705 17.8674C15.2237 17.6816 14.7448 17.5859 14.2611 17.5859C13.7775 17.5859 13.2985 17.6816 12.8517 17.8674C12.4049 18.0531 11.9988 18.3255 11.6569 18.6688C11.3149 19.0121 11.0436 19.4196 10.8585 19.8682C10.6734 20.3167 10.5781 20.7974 10.5781 21.2829Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.3188 19.0664C12.4074 20.1186 13.8523 20.722 15.3658 20.7564C16.2034 20.7591 17.0354 20.6205 17.8268 20.3464" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.687 22.9707H30.063C30.3116 22.9704 30.5499 22.8715 30.7256 22.6956C30.9013 22.5197 31 22.2813 31 22.0327V10.7827C31 10.5342 30.9013 10.2959 30.7256 10.1201C30.5498 9.94442 30.3115 9.8457 30.063 9.8457H16.937C16.6885 9.8457 16.4502 9.94442 16.2744 10.1201C16.0987 10.2959 16 10.5342 16 10.7827V15.4707" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.9202 12.2988C25.3573 14.1505 22.3475 15.2861 19.2002 15.5888" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 15.9082V19.8142" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 19.1582V19.8142" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 17.752V19.814" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1395_985">
+<rect width="24" height="24" fill="white" transform="translate(8 8.8457)"/>
+</clipPath>
+</defs>
+</svg>

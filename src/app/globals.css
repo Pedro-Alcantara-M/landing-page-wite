@@ -10,6 +10,7 @@
   --color-foreground: var(--foreground);
   --color-primaryText: #4a4a4a;
   --color-secondaryText: #6b7280;
+  --color-tertiaryText: #3B4781;
   --color-gradientText: "linear-gradient(90deg, #6D03F5 0%, #5BA09C 100%)";
   --gradient-brand: var(--linear-gradient-brand);
   --font-sans: var(--font-geist-sans);

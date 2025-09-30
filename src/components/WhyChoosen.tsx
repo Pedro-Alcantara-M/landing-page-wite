@@ -51,7 +51,7 @@ const features = [
 
 export default function WhyChoose() {
   return (
-    <section className="py-14 bg-white pb-30" id="companie">
+    <section className="py-30 bg-[#FAFAFA] pb-30" id="companie">
       <div className="max-w-[1240px] mx-auto flex flex-row ">
         <div className="flex flex-col flex-1">
           <h2 className="text-5xl font-semibold mb-6 text-primaryText">

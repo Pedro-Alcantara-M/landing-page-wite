@@ -33,7 +33,7 @@ export default function Header() {
         </div>
 
         <Link
-          href="#partner"
+          href="#partiners"
           className="font-normal bg-white text-gradientStart px-6 py-2 rounded-full"
           style={{
             background: "linear-gradient(270deg, #5BA09C 0%, #6D03F5 100%)",

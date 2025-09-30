@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="pb-16 bg-white pt-30">
+    <section id="about" className="pb-16 bg-[#FAFAFA] pt-30">
       <div className="relative max-w-7xl mx-auto md:grid-cols-2 gap-8 px-6 flex justify-start">
         <Image
           src={PeopleImg}

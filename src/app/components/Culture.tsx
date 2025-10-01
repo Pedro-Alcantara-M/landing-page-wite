@@ -49,7 +49,7 @@ export default function Culture() {
       }}
     >
       <div className="max-w-[1240px] mx-auto px-14">
-        <h2 className="text-[64px] font-bold mb-18 text-center">Culture</h2>
+        <h2 className="text-[64px] font-bold mb-18 text-center text-white">Culture</h2>
         <div className="flex flex-row flex-wrap gap-6 justify-center">
           {values.map((v) => (
             <div

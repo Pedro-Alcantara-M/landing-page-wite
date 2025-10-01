@@ -119,7 +119,7 @@ export default function WhyChoose() {
             </p>
 
             <button
-              className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center"
+              className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center text-white"
               style={{
                 background: "linear-gradient(270deg, #5BA09C 0%, #6D03F5 100%)",
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",

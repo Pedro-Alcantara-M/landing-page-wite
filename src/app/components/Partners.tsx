@@ -109,7 +109,7 @@ export default function Partners() {
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",
               }}
             >
-              Começar Agora
+              <span className="text-white">Começar Agora</span>
               <Image
                 src={ArrowGradientIcon}
                 alt="Arrow right icon"

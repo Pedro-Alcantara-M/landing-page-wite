@@ -4,7 +4,6 @@ import * as React from "react";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import ArrowBlur from "@/assets/arrow-blur.svg";
 
 import { cn } from "@/lib/utils";
@@ -30,11 +29,13 @@ type CarouselContextProps = {
   scrollNext: () => void;
   canScrollPrev: boolean;
   canScrollNext: boolean;
+  currentIndex: number;
+  lastAction: "prev" | "next" | null;
 } & CarouselProps;
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null);
 
-function useCarousel() {
+export function useCarousel() {
   const context = React.useContext(CarouselContext);
 
   if (!context) {
@@ -60,6 +61,7 @@ const Carousel = React.forwardRef<
     },
     ref
   ) => {
+    const [currentIndex, setCurrentIndex] = React.useState(2);
     const [carouselRef, api] = useEmblaCarousel(
       {
         ...opts,
@@ -69,6 +71,7 @@ const Carousel = React.forwardRef<
     );
     const [canScrollPrev, setCanScrollPrev] = React.useState(false);
     const [canScrollNext, setCanScrollNext] = React.useState(false);
+    const lastAction = React.useRef<"prev" | "next">(null);
 
     const onSelect = React.useCallback((api: CarouselApi) => {
       if (!api) {
@@ -77,14 +80,17 @@ const Carousel = React.forwardRef<
 
       setCanScrollPrev(api.canScrollPrev());
       setCanScrollNext(api.canScrollNext());
+      setCurrentIndex(api.selectedScrollSnap());
     }, []);
 
     const scrollPrev = React.useCallback(() => {
       api?.scrollPrev();
+      lastAction.current = "prev";
     }, [api]);
 
     const scrollNext = React.useCallback(() => {
       api?.scrollNext();
+      lastAction.current = "next";
     }, [api]);
 
     const handleKeyDown = React.useCallback(
@@ -116,11 +122,10 @@ const Carousel = React.forwardRef<
       onSelect(api);
       api.on("reInit", onSelect);
       api.on("select", onSelect);
-
       return () => {
         api?.off("select", onSelect);
       };
-    }, [api, onSelect]);
+    }, [api, currentIndex, onSelect]);
 
     return (
       <CarouselContext.Provider
@@ -134,6 +139,8 @@ const Carousel = React.forwardRef<
           scrollNext,
           canScrollPrev,
           canScrollNext,
+          currentIndex,
+          lastAction: lastAction.current,
         }}
       >
         <div
@@ -199,14 +206,14 @@ CarouselItem.displayName = "CarouselItem";
 const CarouselPrevious = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
->(({ className, variant = "outline", size = "icon", ...props }, ref) => {
+>(({ className, ...props }, ref) => {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
   return (
     <button
       ref={ref}
       className={cn(
-      "absolute cursor-pointer rounded-full bg-transparent",
+        "absolute cursor-pointer rounded-full bg-transparent",
         orientation === "horizontal"
           ? "-left-12 top-1/2 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -216,7 +223,13 @@ const CarouselPrevious = React.forwardRef<
       onClick={scrollPrev}
       {...props}
     >
-      <Image src={ArrowBlur} width={56} height={56} alt="Arrow left" className="rotate-180" />
+      <Image
+        src={ArrowBlur}
+        width={56}
+        height={56}
+        alt="Arrow left"
+        className="rotate-180"
+      />
       <span className="sr-only">Previous slide</span>
     </button>
   );
@@ -226,7 +239,7 @@ CarouselPrevious.displayName = "CarouselPrevious";
 const CarouselNext = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
->(({ className, variant = "outline", size = "lg", ...props }, ref) => {
+>(({ className, ...props }, ref) => {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
 
   return (

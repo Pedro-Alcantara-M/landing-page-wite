@@ -1,60 +1,100 @@
-import Logo from "@/assets/logo.svg";
+"use client";
+
 import LogoBlue from "@/assets/logo-blue.svg";
 import LogoBlack from "@/assets/logo-black.svg";
 import LogoGreen from "@/assets/logo-green.svg";
 import LogoPurple from "@/assets/logo-purple.svg";
+import Logo from "@/assets/logo.svg";
 import Image from "next/image";
 import DashedBorder from "@/assets/dashed-border.svg";
-import ArrowBlur from "@/assets/arrow-blur.svg";
+import { motion } from "framer-motion";
 import { HeroCarousel } from "./Carousel";
+import { useCarousel } from "./ui/carousel";
+import Header from "./Header";
+
+const logoIcons = [LogoBlue, LogoBlack, Logo, LogoPurple, LogoGreen];
+const total = logoIcons.length;
+
+const linearGradientClasses = [
+  "bg-[linear-gradient(90deg,#53AEFB_0%,#347FDB_100%)]",
+  "bg-[linear-gradient(90deg,#3A3A3A_0%,#050505_100%)]",
+  "bg-[linear-gradient(270.09deg,#5BA09C_0.06%,#6696E8_45.18%,#6D03F5_99.91%)]",
+  "bg-[linear-gradient(90deg,#8200FE_0%,#5505EC_100%)]",
+  "bg-[linear-gradient(90deg,#50D2CC_0%,#038F87_100%)]",
+];
 
 export default function Hero() {
+  const { currentIndex, lastAction } = useCarousel();
+
+  const nextLogo = logoIcons[(currentIndex + 1) % total];
+  const nextNextLogo = logoIcons[(currentIndex + 2) % total];
+  const previousLogo = logoIcons[(currentIndex - 1 + total) % total];
+  const previousPrevLogo = logoIcons[(currentIndex - 2 + total) % total];
+
   return (
     <section
-      className="flex flex-col items-center justify-between text-center text-white h-[837px]"
-      style={{
-        background:
-          "linear-gradient(270.09deg, #5BA09C 0.06%, #6696E8 45.18%, #6D03F5 99.91%)",
-      }}
+      className={`flex flex-col items-center justify-between text-center text-white h-[837px] ${linearGradientClasses[currentIndex]} transition-colors ease-in duration-400`}
     >
+      <Header />
       <div>
         <div className="max-w-[1240px] flex flex-row  items-center justify-center">
           <div className="flex flex-row items-center justify-center">
-            <Image
-              src={LogoBlue}
-              width={84}
-              height={84}
-              alt="Blue logo"
-              className="translate-x-8 rounded-full p-3 bg-[#FFFFFF33]"
-            />
-            <Image
-              src={LogoBlack}
-              width={120}
-              height={120}
-              alt="Black logo"
-              className="z-10 bg-[#FFFFFF33] p-3 rounded-full"
-            />
+            <motion.div
+              key={`prevPrev-${currentIndex}-${lastAction}`}
+              initial={{
+                opacity: 0,
+                x: lastAction === "prev" ? -30 : 30,
+                scale: 1,
+              }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{
+                opacity: 0,
+                x: lastAction === "prev" ? 30 : -30,
+                scale: 1,
+              }}
+              transition={{ duration: 0.4 }}
+            >
+              <Image
+                src={previousPrevLogo}
+                width={133}
+                height={133}
+                alt="Blue logo"
+                className="z-0 translate-x-8 rounded-full p-3 bg-[#FFFFFF33]"
+              />
+            </motion.div>
+            <motion.div
+              key={`prev-${currentIndex}-${lastAction}`}
+              initial={{
+                opacity: 0,
+                x: lastAction === "next" ? 50 : -50,
+                scale: 1,
+              }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{
+                opacity: 0,
+                x: lastAction === "next" ? -50 : 50,
+                scale: 1,
+              }}
+              transition={{ duration: 0.4 }}
+            >
+              <Image
+                src={previousLogo}
+                width={170}
+                height={170}
+                alt="Black logo"
+                className="z-50 bg-[#FFFFFF33] p-3 rounded-full"
+              />
+            </motion.div>
           </div>
 
           <div className="flex flex-row items-center p-26 rounded-full">
-          {/*   <div className="p-[1px] w-14 h-14 rounded-full translate-x-3 ">
-              <button className="flex items-center justify-center cursor-pointer w-14 h-14 rounded-full bg-transparent ">
-                <Image
-                  src={ArrowBlur}
-                  width={56}
-                  height={56}
-                  alt="Arrow left"
-                  className="rotate-180"
-                />
-              </button>
-            </div> */}
             <div className="relative rounded-full">
               <Image
                 src={DashedBorder}
                 width={505}
                 height={505}
                 alt="Big logo"
-                className="absolute rounded-full top-0 left-20"
+                className="absolute rounded-full top-0 left-8.5"
               />
               <div />
               <div className="rounded-full">
@@ -66,7 +106,6 @@ export default function Hero() {
                   <div className="flex flex-row gap-1">
                     <div className="h-1 w-1 bg-white rounded-full opacity-20" />
                     <div className="h-1 w-1 bg-white rounded-full opacity-20" />
-                    <div className="h-1 w-1 bg-white rounded-full opacity-20" />
                   </div>
 
                   <div className="relative">
@@ -74,7 +113,6 @@ export default function Hero() {
                     <div className="absolute h-1 w-1 bg-white rounded-full z-80 top-[5px] left-[5px]" />
                   </div>
                   <div className="flex flex-row gap-1">
-                    <div className="h-1 w-1 bg-white rounded-full opacity-20" />
                     <div className="h-1 w-1 bg-white rounded-full opacity-20" />
                     <div className="h-1 w-1 bg-white rounded-full opacity-20" />
                   </div>
@@ -93,33 +131,56 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-           {/*  <div className="p-[1px] w-14 h-14 rounded-full -translate-x-7">
-              <button className="flex items-center justify-center cursor-pointer w-14 h-14 rounded-full bg-transparent">
-                <Image
-                  src={ArrowBlur}
-                  width={56}
-                  height={56}
-                  alt="Arrow left"
-                />
-              </button>
-            </div> */}
           </div>
 
           <div className="flex flex-row items-center justify-end">
-            <Image
-              src={LogoPurple}
-              width={120}
-              height={120}
-              alt="Purple logo"
-              className="translate-x-8 z-10 rounded-full p-3 bg-[#FFFFFF33]"
-            />
-            <Image
-              src={LogoGreen}
-              width={84}
-              height={84}
-              alt="Green logo"
-              className="bg-[#FFFFFF33] p-3 rounded-full"
-            />
+            <motion.div
+              key={`next-${currentIndex}-${lastAction}`}
+              initial={{
+                opacity: 0,
+                x: lastAction === "next" ? 30 : -30,
+                scale: 1,
+              }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{
+                opacity: 0,
+                x: lastAction === "next" ? -30 : 30,
+                scale: 1,
+              }}
+              transition={{ duration: 0.4 }}
+            >
+              <Image
+                src={nextLogo}
+                width={170}
+                height={170}
+                alt="Purple logo"
+                className="translate-x-8 z-10 rounded-full p-3 bg-[#FFFFFF33]"
+              />
+            </motion.div>
+
+            <motion.div
+              key={`nextNext-${currentIndex}-${lastAction}`}
+              initial={{
+                opacity: 0,
+                x: lastAction === "next" ? 50 : -50,
+                scale: 1,
+              }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{
+                opacity: 0,
+                x: lastAction === "next" ? -50 : 50,
+                scale: 1,
+              }}
+              transition={{ duration: 0.4 }}
+            >
+              <Image
+                src={nextNextLogo}
+                width={133}
+                height={133}
+                alt="Green logo"
+                className="bg-[#FFFFFF33] p-3 rounded-full"
+              />
+            </motion.div>
           </div>
         </div>
       </div>

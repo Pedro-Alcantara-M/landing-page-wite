@@ -12,6 +12,7 @@ import ArrowGradientIcon from "@/assets/arrow-gradient.svg";
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { useRouter } from "next/navigation";
+
 const perks = [
   {
     title: "Ganhos recorrentes escaláveis",
@@ -37,6 +38,10 @@ const labelStyle = "block mb-2 font-medium text-white";
 const inputStyle =
   "w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#01AEA4] focus:outline-none text-gray-800 bg-white";
 
+const SERVICE_ID = process.env.NEXT_PUBLIC_SERVICE_ID!;
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
+
 export default function Partners() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -45,9 +50,6 @@ export default function Partners() {
     null
   );
 
-  const SERVICE_ID = process.env.NEXT_PUBLIC_SERVICE_ID!;
-  const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
-  const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!formRef.current) return;

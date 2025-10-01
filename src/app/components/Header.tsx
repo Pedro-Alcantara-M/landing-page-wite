@@ -6,10 +6,6 @@ export default function Header() {
   return (
     <header
       className="flex justify-center w-full mx-auto pt-6"
-      style={{
-        background:
-          "linear-gradient(270.09deg, #5BA09C 0.06%, #6696E8 45.18%, #6D03F5 99.91%)",
-      }}
     >
       <div className="w-full rounded-4xl max-w-[1240px] h-[56px] bg-white flex justify-between items-center px-2">
         <div className="flex justify-start items-center">

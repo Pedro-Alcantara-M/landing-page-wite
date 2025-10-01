@@ -6,18 +6,19 @@ import LogoPurple from "@/assets/logo-purple.svg";
 import Image from "next/image";
 import DashedBorder from "@/assets/dashed-border.svg";
 import ArrowBlur from "@/assets/arrow-blur.svg";
+import { HeroCarousel } from "./Carousel";
 
 export default function Hero() {
   return (
     <section
-      className="flex flex-col items-center justify-center text-center text-white h-[837px]"
+      className="flex flex-col items-center justify-between text-center text-white h-[837px]"
       style={{
         background:
           "linear-gradient(270.09deg, #5BA09C 0.06%, #6696E8 45.18%, #6D03F5 99.91%)",
       }}
     >
       <div>
-        <div className="flex flex-row  items-center justify-center">
+        <div className="max-w-[1240px] flex flex-row  items-center justify-center">
           <div className="flex flex-row items-center justify-center">
             <Image
               src={LogoBlue}
@@ -36,10 +37,8 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-row items-center p-26 rounded-full">
-            <div
-              className="p-[1px] w-14 h-14 rounded-full translate-x-3 "
-            >
-              <button className="flex items-center justify-center w-14 h-14 rounded-full bg-transparent ">
+          {/*   <div className="p-[1px] w-14 h-14 rounded-full translate-x-3 ">
+              <button className="flex items-center justify-center cursor-pointer w-14 h-14 rounded-full bg-transparent ">
                 <Image
                   src={ArrowBlur}
                   width={56}
@@ -48,25 +47,18 @@ export default function Hero() {
                   className="rotate-180"
                 />
               </button>
-            </div>
+            </div> */}
             <div className="relative rounded-full">
               <Image
                 src={DashedBorder}
                 width={505}
                 height={505}
                 alt="Big logo"
-                className="absolute rounded-full top-0"
+                className="absolute rounded-full top-0 left-20"
               />
-
               <div />
-              <div className="p-11 bg-green rounded-full">
-                <Image
-                  src={Logo}
-                  width={405}
-                  height={405}
-                  alt="Big logo"
-                  className="rounded-full"
-                />
+              <div className="rounded-full">
+                <HeroCarousel />
               </div>
 
               <div className="absolute inset-x-0 -bottom-14 left-0 rounded-full flex justify-center items-center flex-col">
@@ -101,20 +93,19 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-            <div className="p-[1px] w-14 h-14 rounded-full -translate-x-7">
-              <button className="flex items-center justify-center w-14 h-14 rounded-full bg-transparent">
+           {/*  <div className="p-[1px] w-14 h-14 rounded-full -translate-x-7">
+              <button className="flex items-center justify-center cursor-pointer w-14 h-14 rounded-full bg-transparent">
                 <Image
                   src={ArrowBlur}
                   width={56}
                   height={56}
                   alt="Arrow left"
-                  className=""
                 />
               </button>
-            </div>
+            </div> */}
           </div>
 
-          <div className="flex flex-row items-center justify-center">
+          <div className="flex flex-row items-center justify-end">
             <Image
               src={LogoPurple}
               width={120}

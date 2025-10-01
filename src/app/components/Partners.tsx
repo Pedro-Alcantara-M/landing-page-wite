@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import FlashyIcon from "@/assets/flashy.svg";
 import LogoGradientIcon from "@/assets/logo-gradient.svg";
@@ -6,8 +8,10 @@ import PartnersMedia from "@/assets/partners-media.svg";
 import YoutubeIcon from "@/assets/youtube-modern.svg";
 import TrendUpIcon from "@/assets/trend-up.svg";
 import ArrowGradientIcon from "@/assets/arrow-gradient.svg";
-import React from "react";
 
+import React, { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import { useRouter } from "next/navigation";
 const perks = [
   {
     title: "Ganhos recorrentes escaláveis",
@@ -30,9 +34,42 @@ const perks = [
 ];
 
 const labelStyle = "block mb-2 font-medium text-white";
-const inputStyle ="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#01AEA4] focus:outline-none text-gray-800 bg-white"
+const inputStyle =
+  "w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#01AEA4] focus:outline-none text-gray-800 bg-white";
 
 export default function Partners() {
+  const router = useRouter();
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const [sending, setSending] = useState(false);
+  const [result, setResult] = useState<null | { ok: boolean; msg: string }>(
+    null
+  );
+
+  const SERVICE_ID = process.env.NEXT_PUBLIC_SERVICE_ID!;
+  const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
+  const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!formRef.current) return;
+
+    setResult(null);
+    setSending(true);
+
+    try {
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
+        publicKey: PUBLIC_KEY,
+      });
+
+      formRef.current.reset();
+      router.push("/obrigado");
+    } catch (err) {
+      console.error(err);
+      setResult({ ok: false, msg: "Falha ao enviar. Tente novamente." });
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <section className="w-full py-30 bg-[#FAFAFA]">
       <div className="max-w-[1240px] mx-auto ">
@@ -137,12 +174,13 @@ export default function Partners() {
           </div>
 
           {/* Right: Form */}
-          <form className="bg-gradient-to-b from-[#6D03F5] to-[#5BA09C] p-8 rounded-2xl shadow-lg space-y-4 text-white">
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            className="bg-gradient-to-b from-[#6D03F5] to-[#5BA09C] p-8 rounded-2xl shadow-lg space-y-4 text-white"
+          >
             <div>
-              <label
-                htmlFor="name"
-                className={labelStyle}
-              >
+              <label htmlFor="name" className={labelStyle}>
                 Nome
               </label>
               <input
@@ -154,10 +192,7 @@ export default function Partners() {
               />
             </div>
             <div>
-              <label
-                htmlFor="ddd"
-                className={labelStyle}
-              >
+              <label htmlFor="ddd" className={labelStyle}>
                 DDD - Número de telefone
               </label>
               <input
@@ -169,10 +204,7 @@ export default function Partners() {
               />
             </div>
             <div>
-              <label
-                htmlFor="email"
-                className={labelStyle}
-              >
+              <label htmlFor="email" className={labelStyle}>
                 E-mail
               </label>
               <input
@@ -185,10 +217,7 @@ export default function Partners() {
             </div>
 
             <div>
-              <label
-                htmlFor="socialname"
-                className={labelStyle}
-              >
+              <label htmlFor="socialname" className={labelStyle}>
                 Nome de usúario nas redes sociais
               </label>
               <input
@@ -202,9 +231,10 @@ export default function Partners() {
 
             <button
               type="submit"
-              className="w-full cursor-pointer bg-white text-[#01AEA4] font-semibold px-4 py-3 my-5 rounded-xl hover:bg-gray-100 transition"
+              disabled={sending}
+              className="w-full cursor-pointer bg-white text-[#01AEA4] font-semibold px-4 py-3 my-5 rounded-xl hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Enviar Formulário
+              {sending ? "Enviando..." : "Enviar Formulário"}
             </button>
           </form>
         </div>

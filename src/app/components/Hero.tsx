@@ -11,6 +11,8 @@ import { motion } from "framer-motion";
 import { HeroCarousel } from "./Carousel";
 import { useCarousel } from "./ui/carousel";
 import Header from "./Header";
+import { Locale, translations } from "../translation";
+import { useLocale } from "../context/useLocale";
 
 const logoIcons = [LogoBlue, LogoBlack, Logo, LogoPurple, LogoGreen];
 const total = logoIcons.length;
@@ -25,7 +27,7 @@ const linearGradientClasses = [
 
 export default function Hero() {
   const { currentIndex, lastAction } = useCarousel();
-
+  const { locale } = useLocale();
   const nextLogo = logoIcons[(currentIndex + 1) % total];
   const nextNextLogo = logoIcons[(currentIndex + 2) % total];
   const previousLogo = logoIcons[(currentIndex - 1 + total) % total];
@@ -123,11 +125,10 @@ export default function Hero() {
                     textShadow: "0px 4px 20px #00000040",
                   }}
                 >
-                  Wite Group
+                  {translations[locale].hero.title}
                 </h1>
                 <p className="max-w-xl mx-auto">
-                  The holding that unites technology, innovation, and business
-                  intelligence, driving growth across all group companies.
+                  {translations[locale].hero.subtitle}
                 </p>
               </div>
             </div>

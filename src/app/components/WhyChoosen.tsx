@@ -6,63 +6,33 @@ import SecurityIcon from "@/assets/security.svg";
 import ArrowGradientIcon from "@/assets/arrow-gradient.svg";
 import ChartIcon from "@/assets/chart.svg";
 import Image from "next/image";
+import { translations } from "../translation";
+import { useLocale } from "../context/useLocale";
 
-const features = [
-  {
-    title: "Constant innovation",
-    icon: InnovationIcon,
-    desc: (
-      <>
-        Solutions that evolve with the <br />
-        market.
-      </>
-    ),
-  },
-  {
-    title: "Security first",
-    icon: SecurityIcon,
-    desc: (
-      <>
-        Agile compliance and reliable <br /> processes.
-      </>
-    ),
-  },
-  {
-    title: "Integrated ecosystem",
-    icon: EcosystemIcon,
-    desc: (
-      <>
-        Companies that complement <br />
-        each other.
-      </>
-    ),
-  },
-  {
-    title: "Accelerated growth",
-    icon: GrowthIcon,
-    desc: (
-      <>
-        Strategies to scale businesses <br />
-        sustainably.
-      </>
-    ),
-  },
-];
+const icons = [InnovationIcon, SecurityIcon, EcosystemIcon, GrowthIcon];
 
 export default function WhyChoose() {
+  const { locale } = useLocale();
+
+  const features = translations[locale].whyChoose.items.map((item, index) => ({
+    title: item.title,
+    icon: icons[index],
+    desc: <span dangerouslySetInnerHTML={{ __html: item.description }} />,
+  }));
   return (
     <section className="py-30 bg-[#FAFAFA] pb-30" id="companie">
       <div className="max-w-[1240px] mx-auto flex flex-row ">
         <div className="flex flex-col flex-1">
           <h2 className="text-5xl font-semibold mb-6 text-primaryText">
-            Why choose Wite Group?
+            {translations[locale].whyChoose.title}
           </h2>
-          <p className="mb-10 max-w-3xl text-[18px] text-primaryText">
-            Our ecosystem connects innovation, technology, and strategy so your
-            company
-            <br />
-            can reach the next level with security, efficiency, and scalability.
-          </p>
+          <p
+            className="mb-10 max-w-3xl text-[18px] text-primaryText"
+            dangerouslySetInnerHTML={{
+              __html: translations[locale].whyChoose.subTitle,
+            }}
+          />
+
           <div className="flex flex-col pt-10 gap-23">
             {features.map((f) => (
               <div
@@ -112,10 +82,10 @@ export default function WhyChoose() {
             <Image src={ChartIcon} alt="Chart icon" width={35} height={40} />
 
             <p className="text-[32px] text-primaryText font-medium mb-2 leading-tight pt-3 pb-2">
-              Ready to scale your business?
+              {translations[locale].whyChoose.readyToScale}
             </p>
             <p className="mb-4 text-primaryText opacity-60 text-base">
-              Take your business to the next level with Wite Group
+              {translations[locale].whyChoose.takeYourBusiness}
             </p>
 
             <button
@@ -125,7 +95,7 @@ export default function WhyChoose() {
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",
               }}
             >
-              Começar Agora
+              {translations[locale].whyChoose.cta}
               <Image
                 src={ArrowGradientIcon}
                 alt="Arrow right icon"

@@ -1,3 +1,4 @@
+"use client";
 import About from "@/app/components/About";
 import Culture from "@/app/components/Culture";
 import Footer from "@/app/components/Footer";
@@ -6,19 +7,24 @@ import Partners from "@/app/components/Partners";
 import Stats from "@/app/components/Stats";
 import WhyChoose from "@/app/components/WhyChoosen";
 import { Carousel } from "./components/ui/carousel";
+import { LocaleProvider } from "./context/useLocale";
 
 export default function Home() {
+
+ 
   return (
     <main>
-      <Carousel opts={{ loop: true, startIndex: 2}} >
-        <Hero />
-        <WhyChoose />
-        <About />
-        <Stats />
-        <Culture />
-        <Partners />
-        <Footer />
-      </Carousel>
+      <LocaleProvider>
+        <Carousel opts={{ loop: true, startIndex: 2 }}>
+          <Hero />
+          <WhyChoose />
+          <About />
+          <Stats />
+          <Culture />
+          <Partners />
+          <Footer />
+        </Carousel>
+      </LocaleProvider>
     </main>
   );
 }

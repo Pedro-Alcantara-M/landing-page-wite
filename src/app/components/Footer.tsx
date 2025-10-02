@@ -3,8 +3,13 @@ import LogoExtendedIcon from "@/assets/logo-extended.svg";
 import InstagramIcon from "@/assets/instagram.svg";
 import GooglePlayIcon from "@/assets/google-play.svg";
 import AppleIcon from "@/assets/apple.svg";
+import { translations } from "../translation";
+import { useLocale } from "../context/useLocale";
 
 export default function Footer() {
+  const { locale } = useLocale();
+  const t = translations[locale].footer;
+
   return (
     <footer
       className="text-white py-25"
@@ -32,20 +37,19 @@ export default function Footer() {
             />
           </div>
           <div>
-            <h4 className="font-bold mb-2">Página Inicial</h4>
+            <h4 className="font-bold mb-2">{t.menu.title}</h4>
             <ul className="space-y-4 pt-4 text-sm">
-              <li className="cursor-pointer">API</li>
-              <li className="cursor-pointer">Compliance</li>
-              <li className="cursor-pointer">Tecnologia PIX</li>
-              <li className="cursor-pointer">Funcionalidades</li>
-              <li className="cursor-pointer">Aplicativo</li>
-              <li className="cursor-pointer">WiteLabel</li>
+              {t.menu.links.map((link) => (
+                <li key={link} className="cursor-pointer">
+                  {link}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
         <div className="w-[248px] self-start bg-[#FFFFFF0A] px-4 py-5 rounded-2xl border-1 border-[#FFFFFF14]">
           <h4 className="font-medium text-base pb-[18px]">
-            Baixe nosso aplicativo
+            {t.download.title}
           </h4>
           <div className="flex flex-col space-y-2.5">
             <div className="cursor-pointer flex flex-row justify-start py-3.5 pl-10 pr-[31px] items-center gap-3 rounded-2xl bg-[#FFFFFF14] border-1 border-[#FFFFFF1F]">
@@ -56,32 +60,30 @@ export default function Footer() {
                 alt="GooglePlay Logo"
               />
               <div>
-                <p className="text-xs font-regular">Disponível em</p>
-                <span className="font-semibold">Google Play</span>
+                <p className="text-xs font-regular">
+                  {" "}
+                  {t.download.google.available}
+                </p>
+                <span className="font-semibold">{t.download.google.label}</span>
               </div>
             </div>
             <div className="cursor-pointer flex flex-row justify-start py-3.5 pl-10 pr-[31px] items-center gap-3 rounded-2xl bg-[#FFFFFF14] border-1 border-[#FFFFFF1F]">
               <Image src={AppleIcon} width={22} height={22} alt="Apple Logo" />
               <div>
-                <p className="text-xs font-regular">Disponível em</p>
-                <span className="font-semibold">App Store</span>
+                <p className="text-xs font-regular">
+                  {t.download.apple.available}
+                </p>
+                <span className="font-semibold">{t.download.apple.label}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div className="max-w-[1240px] mx-auto flex flex-row justify-between items-center text-sm py-6 text-white/40 border-t border-white/10">
-        <span>
-          {`© ${new Date().getFullYear()} WiteTec. Todos direitos reservados`}
-        </span>
-         <span>
-          Política de privacidade
-        </span>
+        <span>{t.rights}</span>
+        <span>{t.privacy}</span>
 
-        <span>
-          Termos de uso
-        </span>
-
+        <span>{t.terms}</span>
       </div>
     </footer>
   );

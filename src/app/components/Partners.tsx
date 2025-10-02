@@ -12,27 +12,10 @@ import ArrowGradientIcon from "@/assets/arrow-gradient.svg";
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { useRouter } from "next/navigation";
+import { translations } from "../translation";
+import { useLocale } from "../context/useLocale";
 
-const perks = [
-  {
-    title: "Ganhos recorrentes escaláveis",
-    description:
-      "Monetize sua influência com comissões atrativas e que crescem junto com seu desempenho.",
-    icon: FlashyIcon,
-  },
-  {
-    title: "Parceria com marcas sólidas.",
-    description:
-      "Associe sua imagem a empresas do Grupo Wite, referência em soluções digitais de alto impacto.",
-    icon: LogoGradientIcon,
-  },
-  {
-    title: "Suporte e materiais prontos",
-    description:
-      "Tenha acesso a kits de marketing, acompanhamento dedicado e estratégias para aumentar seus resultados.",
-    icon: SmileyShineIcon,
-  },
-];
+const perkIcons = [FlashyIcon, LogoGradientIcon, SmileyShineIcon];
 
 const labelStyle = "block mb-2 font-medium text-white";
 const inputStyle =
@@ -43,12 +26,20 @@ const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
 
 export default function Partners() {
+  const { locale } = useLocale();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement | null>(null);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<null | { ok: boolean; msg: string }>(
     null
   );
+
+  const { perks } = translations[locale].partners;
+
+  const perksValues = perks.map((item, index) => ({
+    ...item,
+    icon: perkIcons[index],
+  }));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -77,7 +68,7 @@ export default function Partners() {
       <div className="max-w-[1240px] mx-auto ">
         <div className="gap-8 text-center mb-16">
           <div className="w-full flex flex-row justify-between items-center flex-wrap gap-8">
-            {perks.map((perk) => (
+            {perksValues.map((perk) => (
               <div
                 key={perk.title}
                 className="max-w-[380px] flex flex-row items-center gap-8"
@@ -134,12 +125,10 @@ export default function Partners() {
               alt={`Trend up icon`}
             />
             <p className="text-[52px] font-medium px-10 text-center leading-15 text-tertiaryText pb-6">
-              Por que ser um Wite Partner?
+              {translations[locale].partners.title}
             </p>
             <p className="max-w-[414px] pb-6 text-center text-tertiaryText opacity-60">
-              Com a Wite Partners, você monetiza sua influência promovendo
-              soluções inovadoras em pagamentos, checkout de alta conversão e
-              recuperação de vendas com IA.
+              {translations[locale].partners.description}
             </p>
             <button
               className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center"
@@ -148,7 +137,9 @@ export default function Partners() {
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",
               }}
             >
-              <span className="text-white">Começar Agora</span>
+              <span className="text-white">
+                {translations[locale].partners.cta}
+              </span>
               <Image
                 src={ArrowGradientIcon}
                 alt="Arrow right icon"
@@ -165,13 +156,10 @@ export default function Partners() {
           {/* Left: Text */}
           <div>
             <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18">
-              👉 Faça parte do Wite Partners
+              {translations[locale].partners.join.title}
             </h2>
             <p className="text-tertiaryText opacity-60 text-start pr-12">
-              Transforme sua influência em resultados! Cadastre-se para se
-              tornar parceiro oficial e tenha acesso a benefícios exclusivos,
-              suporte dedicado e oportunidades reais de crescimento junto ao
-              grupo Wite.
+              {translations[locale].partners.join.description}
             </p>
           </div>
 
@@ -183,19 +171,21 @@ export default function Partners() {
           >
             <div>
               <label htmlFor="name" className={labelStyle}>
-                Nome
+                {translations[locale].partners.join.form.name.label}
               </label>
               <input
                 id="name"
                 type="text"
                 name="name"
-                placeholder="Seu nome"
+                placeholder={
+                  translations[locale].partners.join.form.name.placeholder
+                }
                 className={inputStyle}
               />
             </div>
             <div>
               <label htmlFor="ddd" className={labelStyle}>
-                DDD - Número de telefone
+                {translations[locale].partners.join.form.phone}
               </label>
               <input
                 id="ddd"
@@ -207,7 +197,7 @@ export default function Partners() {
             </div>
             <div>
               <label htmlFor="email" className={labelStyle}>
-                E-mail
+                {translations[locale].partners.join.form.email}
               </label>
               <input
                 id="email"
@@ -220,7 +210,7 @@ export default function Partners() {
 
             <div>
               <label htmlFor="socialname" className={labelStyle}>
-                Nome de usúario nas redes sociais
+                {translations[locale].partners.join.form.social}
               </label>
               <input
                 id="socialname"
@@ -236,7 +226,9 @@ export default function Partners() {
               disabled={sending}
               className="w-full cursor-pointer bg-white text-[#01AEA4] font-semibold px-4 py-3 my-5 rounded-xl hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {sending ? "Enviando..." : "Enviar Formulário"}
+              {sending
+                ? translations[locale].partners.join.form.sending
+                : translations[locale].partners.join.form.submit}
             </button>
           </form>
         </div>

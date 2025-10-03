@@ -20,8 +20,8 @@ export default function WhyChoose() {
     desc: <span dangerouslySetInnerHTML={{ __html: item.description }} />,
   }));
   return (
-    <section className="py-30 bg-[#FAFAFA] pb-30" id="companie">
-      <div className="max-w-[1240px] mx-auto flex flex-row ">
+    <section className="py-30  bg-[#FAFAFA] pb-30" id="companie">
+      <div className="max-w-[1240px] px-4 mx-auto flex flex-row max-xl:flex-col">
         <div className="flex flex-col flex-1">
           <h2 className="text-5xl font-semibold mb-6 text-primaryText">
             {translations[locale].whyChoose.title}
@@ -58,12 +58,10 @@ export default function WhyChoose() {
             ))}
           </div>
         </div>
-        <div className="pl-6 rounded-xl text-white flex flex-col gap-6">
+        <div className="pl-6 rounded-xl text-white flex flex-col  flex-wrap gap-6 max-xl:flex-row max-xl:items-center max-xl: justify-center max-xl:mt-30">
           <div
-            className="relative rounded-3xl"
+            className="relative rounded-3xl w-[340px] h-[340px]"
             style={{
-              width: "340px",
-              height: "340px",
               background: "linear-gradient(180deg, #6D03F5 0%, #5BA09C 100%)",
             }}
           >

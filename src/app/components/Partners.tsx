@@ -65,9 +65,9 @@ export default function Partners() {
 
   return (
     <section className="w-full py-30 bg-[#FAFAFA]">
-      <div className="max-w-[1240px] mx-auto ">
+      <div className="max-w-[1240px] mx-auto px-4">
         <div className="gap-8 text-center mb-16">
-          <div className="w-full flex flex-row justify-between items-center flex-wrap gap-8">
+          <div className="w-full flex flex-row justify-center items-center flex-wrap gap-8 pt-4">
             {perksValues.map((perk) => (
               <div
                 key={perk.title}
@@ -95,7 +95,7 @@ export default function Partners() {
         </div>
 
         {/* Partner Section */}
-        <div className="py-30 flex flex-row" id="partiners">
+        <div className="py-30 flex flex-row max-xl:flex-col" id="partiners">
           {/* Left: Social Media Icons */}
           <div className="flex items-center justify-center">
             <div className="relative flex flex-col gap-6 items-center">
@@ -108,30 +108,28 @@ export default function Partners() {
 
               <Image
                 src={YoutubeIcon}
-                width={270}
-                height={270}
                 alt={`Youtube social media icon`}
-                className="absolute -top-32 left-5"
+                className="absolute -top-32 left-5 w-[270px] h-[270px] max-sm::w-[150px] max-sm:h-[150px] max-sm:-top-15 max-sm:-left-10"
               />
             </div>
           </div>
 
           {/* Right: Text */}
-          <div className="flex flex-col justify-center items-center min-w-[604px] h-[540px] bg-white rounded-2xl mt-4">
+          <div className="flex flex-col justify-center items-center min-w-[604px] min-h-[540px] bg-white rounded-2xl mt-4 max-xl:mx-12 max-md:mx-0 max-md:min-w-[280px]">
             <Image
               src={TrendUpIcon}
               width={50}
               height={50}
               alt={`Trend up icon`}
             />
-            <p className="text-[52px] font-medium px-10 text-center leading-15 text-tertiaryText pb-6">
+            <p className="text-[52px] font-medium px-10 text-center leading-15 text-tertiaryText pb-6 max-md:text-4xl">
               {translations[locale].partners.title}
             </p>
-            <p className="max-w-[414px] pb-6 text-center text-tertiaryText opacity-60">
+            <p className="max-w-[414px] pb-6 text-center text-tertiaryText opacity-60 max-md:max-w-[310px]">
               {translations[locale].partners.description}
             </p>
             <button
-              className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center"
+              className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center max-md:w-[240px]"
               style={{
                 background: "linear-gradient(270deg, #5BA09C 0%, #6D03F5 100%)",
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",

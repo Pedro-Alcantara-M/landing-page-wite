@@ -35,7 +35,7 @@ export default function Hero() {
 
   return (
     <section
-      className={`flex flex-col items-center justify-between text-center text-white h-[837px] ${linearGradientClasses[currentIndex]} transition-colors ease-in duration-400`}
+      className={`flex flex-col px-4 items-center justify-between text-center text-white h-[837px] ${linearGradientClasses[currentIndex]} transition-colors ease-in duration-400`}
     >
       <Header />
       <div>

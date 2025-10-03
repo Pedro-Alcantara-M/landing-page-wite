@@ -2,7 +2,7 @@ import { useLocale } from "../context/useLocale";
 import { translations } from "../translation";
 
 const cardContainerStyle =
-  "w-[398px] h-[239px] gap-10 rounded-lg shadow flex flex-col justify-center items-center border-1 border-[#E3EAF7]";
+  "w-[390px] h-[239px] bg-white gap-10 rounded-lg shadow flex flex-col justify-center items-center border-1 border-[#E3EAF7]";
 
 const gradientTextStyle =
   "flex items-start text-5xl font-bold bg-gradient-to-r from-[#6D03F5] to-[#5BA09C] bg-clip-text text-transparent";
@@ -13,8 +13,8 @@ export default function Stats() {
   const { locale } = useLocale();
   return (
     <section className="py-30 bg-[#FAFAFA]">
-      <div className="max-w-[1240px] mx-auto bg-white">
-        <div className="w-full flex flex-row justify-center items-center gap-6 text-center">
+      <div className="max-w-[1240px] mx-auto">
+        <div className="w-full flex flex-row justify-center items-center flex-wrap gap-6 text-center">
           <div className={cardContainerStyle}>
             <h3 className={gradientTextStyle}>
               +$200 <span className={smallIndex}>M</span>

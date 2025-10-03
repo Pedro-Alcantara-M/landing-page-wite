@@ -13,8 +13,8 @@ export default function Header() {
 
   return (
     <header className="flex justify-center w-full mx-auto pt-6">
-      <div className="w-full max-w-[1240px] flex flex-row items-center justify-center">
-        <div className="w-full rounded-4xl  h-[56px] bg-white flex justify-between items-center px-2">
+      <div className="w-full max-w-[1240px] flex flex-col-reverse">
+        <div className="w-full rounded-4xl h-[56px] bg-white flex justify-between items-center px-2">
           <div className="flex justify-start items-center">
             <Image src={Logo} width={46} height={46} alt="Small Logo" />
 
@@ -49,7 +49,7 @@ export default function Header() {
           </Link>
         </div>
 
-        <div className="ml-4 flex flex-row items-center justify-center gap-1">
+        <div className="ml-4 flex flex-row items-center justify-end gap-1 pb-6">
           <span className="text-3xl">🇧🇷</span>
           <label className="relative inline-flex items-center cursor-pointer">
             <input

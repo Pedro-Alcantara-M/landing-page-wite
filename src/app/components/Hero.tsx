@@ -40,7 +40,7 @@ export default function Hero() {
       <Header />
       <div>
         <div className="max-w-[1240px] flex flex-row  items-center justify-center">
-          <div className="flex flex-row items-center justify-center">
+          <div className="flex flex-row items-center justify-center max-lg:hidden">
             <motion.div
               key={`prevPrev-${currentIndex}-${lastAction}`}
               initial={{
@@ -90,18 +90,18 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-row items-center p-26 rounded-full">
-            <div className="relative rounded-full">
+            <div className="relative rounded-full mx-auto">
               <Image
                 src={DashedBorder}
                 width={505}
                 height={505}
                 alt="Big logo"
-                className="absolute rounded-full top-0 left-8.5"
+                 className="absolute inset-0 m-auto rounded-full"
               />
-              <div />
-              <div className="rounded-full">
+
                 <HeroCarousel />
-              </div>
+
+              <div />
 
               <div className="absolute inset-x-0 -bottom-14 left-0 rounded-full flex justify-center items-center flex-col">
                 <div className="flex flex-row items-center gap-2 mb-4">
@@ -134,7 +134,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="flex flex-row items-center justify-end">
+          <div className="flex flex-row items-center justify-end max-lg:hidden">
             <motion.div
               key={`next-${currentIndex}-${lastAction}`}
               initial={{

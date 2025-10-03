@@ -42,7 +42,7 @@ export default function Culture() {
           {values.map((v) => (
             <div
               key={v.title}
-              className="w-[360px] h-[298px] p-10 rounded-[20px] text-center bg-[#FFFFFF03] flex flex-col items-start  mx-auto border-1 border-[#FFFFFF1A]"
+              className="w-[360px] min-h-[298px] p-10 rounded-[20px] text-center bg-[#FFFFFF03] flex flex-col items-start  mx-auto border-1 border-[#FFFFFF1A]"
             >
               <Image
                 src={v.icon}

@@ -16,7 +16,6 @@ import LogoPurple from "@/assets/logo-purple.svg";
 
 const logoIcons = [LogoBlue, LogoBlack, Logo, LogoPurple, LogoGreen];
 
-
 export function HeroCarousel() {
   return (
     <div className="max-w-[740px]">
@@ -27,18 +26,16 @@ export function HeroCarousel() {
               <div className="p-11 bg-green rounded-full">
                 <Image
                   src={logo}
-                  width={405}
-                  height={405}
                   alt={`Carousel logo ${index}`}
-                  className="rounded-full"
+                  className="rounded-full h-[405px] w-[405px] max-md:h-[280px] max-md:w-[280px] max-sm:w-[200px] max-sm:h-[200px]"
                 />
               </div>
             </div>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="translate-x-10" />
-      <CarouselNext className="-translate-x-10" />
+      <CarouselPrevious className="translate-x-10 max-md:translate-x-25 max-sm:translate-x-35" />
+      <CarouselNext className="-translate-x-10  max-md:-translate-x-25  max-sm:-translate-x-35" />
     </div>
   );
 }

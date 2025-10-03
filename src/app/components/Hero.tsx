@@ -35,11 +35,11 @@ export default function Hero() {
 
   return (
     <section
-      className={`flex flex-col px-4 items-center justify-between text-center text-white h-[837px] ${linearGradientClasses[currentIndex]} transition-colors ease-in duration-400`}
+      className={`flex flex-col px-4 items-center justify-between max-md:justify-start text-center text-white h-[837px] ${linearGradientClasses[currentIndex]} transition-colors ease-in duration-400`}
     >
       <Header />
       <div>
-        <div className="max-w-[1240px] flex flex-row  items-center justify-center">
+        <div className="max-w-[1240px] h-full flex flex-row items-center justify-center max-md:mb-auto">
           <div className="flex flex-row items-center justify-center max-lg:hidden">
             <motion.div
               key={`prevPrev-${currentIndex}-${lastAction}`}
@@ -90,20 +90,18 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-row items-center p-26 rounded-full">
-            <div className="relative rounded-full mx-auto">
+            <div className="relative rounded-full mx-auto ">
               <Image
                 src={DashedBorder}
-                width={505}
-                height={505}
                 alt="Big logo"
-                 className="absolute inset-0 m-auto rounded-full"
+                className="absolute inset-0 m-auto rounded-full w-[505px] h-[505px] max-md:w-[330px] max-md:h-[330px] max-sm:w-[250px] max-sm:h-[250px]"
               />
 
-                <HeroCarousel />
+              <HeroCarousel />
 
               <div />
 
-              <div className="absolute inset-x-0 -bottom-14 left-0 rounded-full flex justify-center items-center flex-col">
+              <div className="absolute inset-x-0 -bottom-14 left-0 rounded-full flex justify-center items-center flex-col max-sm:-bottom-20">
                 <div className="flex flex-row items-center gap-2 mb-4">
                   <div className="flex flex-row gap-1">
                     <div className="h-1 w-1 bg-white rounded-full opacity-20" />
@@ -120,14 +118,14 @@ export default function Hero() {
                   </div>
                 </div>
                 <h1
-                  className="text-6xl font-bold font-heading mb-5"
+                  className="text-6xl font-bold font-heading mb-5 max-md:text-5xl"
                   style={{
                     textShadow: "0px 4px 20px #00000040",
                   }}
                 >
                   {translations[locale].hero.title}
                 </h1>
-                <p className="max-w-xl mx-auto">
+                <p className="max-w-xl mx-auto max-md:text-sm break-words max-sm:max-w-[300px]">
                   {translations[locale].hero.subtitle}
                 </p>
               </div>

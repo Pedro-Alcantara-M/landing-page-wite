@@ -12,7 +12,7 @@ const smallIndex = "pl-1.5 text-[32px]";
 export default function Stats() {
   const { locale } = useLocale();
   return (
-    <section className="py-30 bg-[#FAFAFA]">
+    <section className="py-30 px-4 bg-[#FAFAFA]">
       <div className="max-w-[1240px] mx-auto">
         <div className="w-full flex flex-row justify-center items-center flex-wrap gap-6 text-center">
           <div className={cardContainerStyle}>

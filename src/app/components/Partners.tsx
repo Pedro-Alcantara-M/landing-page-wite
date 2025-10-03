@@ -25,6 +25,13 @@ const SERVICE_ID = process.env.NEXT_PUBLIC_SERVICE_ID!;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
 
+function removeEmojis(text: string): string {
+  return text.replace(
+    /([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])/g,
+    ""
+  ).trim();
+}
+
 export default function Partners() {
   const { locale } = useLocale();
   const router = useRouter();
@@ -153,10 +160,13 @@ export default function Partners() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           {/* Left: Text */}
           <div>
-            <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18">
+            <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18 max-sm:hidden">
               {translations[locale].partners.join.title}
             </h2>
-            <p className="text-tertiaryText opacity-60 text-start pr-12">
+             <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18 max-sm:text-5xl max-sm:text-center min-sm:hidden">
+              {removeEmojis(translations[locale].partners.join.title)}
+            </h2>
+            <p className="text-tertiaryText opacity-60 text-start pr-12 max-sm:text-center">
               {translations[locale].partners.join.description}
             </p>
           </div>

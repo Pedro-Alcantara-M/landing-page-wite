@@ -12,14 +12,14 @@ export default function Footer() {
 
   return (
     <footer
-      className="text-white py-25"
+      className="text-white py-25 px-4"
       style={{
         background:
           "linear-gradient(90deg, #6D03F5 0%, #6696E8 53.85%, #5BA09C 100%)",
       }}
     >
-      <div className="max-w-[1240px] flex flex-row justify-between mx-auto pb-13 gap-6">
-        <div className="flex flex-row gap-26">
+      <div className="max-w-[1240px] flex flex-row justify-between mx-auto pb-13 gap-6 max-md:flex-col max-md:items-center">
+        <div className="flex flex-row gap-26 max-sm:flex-col ">
           <div>
             <Image
               src={LogoExtendedIcon}
@@ -36,9 +36,9 @@ export default function Footer() {
               className="cursor-pointer pt-11"
             />
           </div>
-          <div>
-            <h4 className="font-bold mb-2">{t.menu.title}</h4>
-            <ul className="space-y-4 pt-4 text-sm">
+          <div className="flex flex-col  max-sm:items-start max-sm:pl-4">
+            <h4 className="font-bold mb-2 max-sm:pb-10">{t.menu.title}</h4>
+            <ul className="space-y-4 pt-4 text-sm flex flex-col justify-between">
               {t.menu.links.map((link) => (
                 <li key={link} className="cursor-pointer">
                   {link}
@@ -47,7 +47,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="w-[248px] self-start bg-[#FFFFFF0A] px-4 py-5 rounded-2xl border-1 border-[#FFFFFF14]">
+        <div className="w-[248px] self-start bg-[#FFFFFF0A] px-4 py-5 rounded-2xl border-1 border-[#FFFFFF14] max-md:mx-auto max-md:mt-10 ">
           <h4 className="font-medium text-base pb-[18px]">
             {t.download.title}
           </h4>
@@ -79,11 +79,10 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="max-w-[1240px] mx-auto flex flex-row justify-between items-center text-sm py-6 text-white/40 border-t border-white/10">
+      <div className="max-w-[1240px] mx-auto flex flex-row justify-between items-center text-sm py-6 text-white/40 border-t border-white/10 max-sm:flex-col max-sm:gap-4 max-sm:text-center">
         <span>{t.rights}</span>
-        <span>{t.privacy}</span>
-
-        <span>{t.terms}</span>
+          <span>{t.privacy}</span>
+          <span>{t.terms}</span>
       </div>
     </footer>
   );

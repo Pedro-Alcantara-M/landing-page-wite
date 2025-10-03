@@ -20,7 +20,7 @@ export const translations = {
       items: [
         {
           title: "Constant innovation",
-          description: " Solutions that evolve with the <br /> market.",
+          description: "Solutions that evolve with the <br /> market.",
         },
         {
           title: "Security first",

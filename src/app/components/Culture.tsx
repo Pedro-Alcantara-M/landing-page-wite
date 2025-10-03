@@ -34,7 +34,7 @@ export default function Culture() {
         background: "linear-gradient(90deg, #6D03F5 0%, #5BA09C 100%)",
       }}
     >
-      <div className="max-w-[1240px] mx-auto px-14">
+      <div className="max-w-[1240px] mx-auto px-14 max-sm:px-4">
         <h2 className="text-[64px] font-bold mb-18 text-center text-white">
           {title}
         </h2>
@@ -42,7 +42,7 @@ export default function Culture() {
           {values.map((v) => (
             <div
               key={v.title}
-              className="w-[360px] min-h-[298px] p-10 rounded-[20px] text-center bg-[#FFFFFF03] flex flex-col items-start  mx-auto border-1 border-[#FFFFFF1A]"
+              className="w-[360px] min-h-[298px] p-10 rounded-[20px] text-center bg-[#FFFFFF03] flex flex-col items-start  mx-auto border-1 border-[#FFFFFF1A] max-sm:w-full"
             >
               <Image
                 src={v.icon}

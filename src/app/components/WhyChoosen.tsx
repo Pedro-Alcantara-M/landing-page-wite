@@ -17,7 +17,7 @@ export default function WhyChoose() {
   const features = translations[locale].whyChoose.items.map((item, index) => ({
     title: item.title,
     icon: icons[index],
-    desc: <span dangerouslySetInnerHTML={{ __html: item.description }} />,
+    desc: item.description,
   }));
   return (
     <section className="py-30  bg-[#FAFAFA] pb-30" id="companie">
@@ -37,7 +37,7 @@ export default function WhyChoose() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="flex justify-between items-center space-x-3"
+                className="flex justify-between items-center space-x-3 max-sm:flex-col"
               >
                 <div className="flex flex-row items-center gap-4">
                   <Image
@@ -51,8 +51,13 @@ export default function WhyChoose() {
                     {f.title}
                   </p>
                 </div>
-                <span className="text-base text-primaryText opacity-60 text-end">
-                  {f.desc}
+                <span
+                  className="text-base text-primaryText opacity-60 text-end max-sm:hidden"
+                  dangerouslySetInnerHTML={{ __html: f.desc }}
+                />
+
+                <span className="pt-4 text-base text-primaryText opacity-60 text-center min-sm:hidden">
+                  {f.desc.replace(/<[^>]*>/g, "")}
                 </span>
               </div>
             ))}

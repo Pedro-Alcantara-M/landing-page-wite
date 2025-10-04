@@ -1,7 +1,7 @@
 import PeopleImg from "@/assets/people.png";
 import Image from "next/image";
 import { translations } from "../translation";
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
 
 export default function About() {
   const {locale} = useLocale()

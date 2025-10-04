@@ -30,6 +30,7 @@ type CarouselContextProps = {
   canScrollPrev: boolean;
   canScrollNext: boolean;
   currentIndex: number;
+  slidesCount: number;
   lastAction: "prev" | "next" | null;
 } & CarouselProps;
 
@@ -61,7 +62,7 @@ const Carousel = React.forwardRef<
     },
     ref
   ) => {
-    const [currentIndex, setCurrentIndex] = React.useState(2);
+    const [currentIndex, setCurrentIndex] = React.useState(0);
     const [carouselRef, api] = useEmblaCarousel(
       {
         ...opts,
@@ -72,6 +73,7 @@ const Carousel = React.forwardRef<
     const [canScrollPrev, setCanScrollPrev] = React.useState(false);
     const [canScrollNext, setCanScrollNext] = React.useState(false);
     const lastAction = React.useRef<"prev" | "next">(null);
+    const [slidesCount, setSlidesCount] = React.useState(0);
 
     const onSelect = React.useCallback((api: CarouselApi) => {
       if (!api) {
@@ -122,6 +124,8 @@ const Carousel = React.forwardRef<
       onSelect(api);
       api.on("reInit", onSelect);
       api.on("select", onSelect);
+
+      setSlidesCount(api.scrollSnapList().length);
       return () => {
         api?.off("select", onSelect);
       };
@@ -140,6 +144,7 @@ const Carousel = React.forwardRef<
           canScrollPrev,
           canScrollNext,
           currentIndex,
+          slidesCount,
           lastAction: lastAction.current,
         }}
       >
@@ -166,7 +171,7 @@ const CarouselContent = React.forwardRef<
   const { carouselRef, orientation } = useCarousel();
 
   return (
-    <div ref={carouselRef} className="overflow-hidden">
+    <div ref={carouselRef} className="overflow-hidden pointer-events-none">
       <div
         ref={ref}
         className={cn(
@@ -263,6 +268,33 @@ const CarouselNext = React.forwardRef<
 });
 CarouselNext.displayName = "CarouselNext";
 
+const CarouselDots = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentProps<typeof Button>
+>(({ className }, ref) => {
+  const { slidesCount, currentIndex } = useCarousel();
+    const total = slidesCount;
+    const startIndex = 2;
+  const adjustedIndex = (currentIndex + startIndex) % total;
+
+  return (
+    <div className={cn("flex justify-center gap-2", className)} ref={ref}>
+      {Array.from({ length: slidesCount }).map((_, i) =>
+        adjustedIndex === i ? (
+          <div key={i} className="relative -translate-y-1.5">
+            <div className="h-3.5 w-3.5 opacity-20 bg-white rounded-full flex items-center justify-center" />
+            <div className="absolute h-1 w-1 bg-white rounded-full z-80 top-[5px] left-[5px]" />
+          </div>
+        ) : (
+          <div key={i} className="h-1 w-1 bg-white rounded-full opacity-20" />
+        )
+      )}
+    </div>
+  );
+});
+
+CarouselDots.displayName = "CarouselDots";
+
 export {
   type CarouselApi,
   Carousel,
@@ -270,4 +302,5 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  CarouselDots,
 };

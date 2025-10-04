@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/assets/logo.svg";
 import { translations } from "../translation";
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
 import { MenuIcon } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 

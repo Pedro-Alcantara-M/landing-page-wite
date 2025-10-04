@@ -13,7 +13,8 @@ import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { useRouter } from "next/navigation";
 import { translations } from "../translation";
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
+import { toast } from "sonner";
 
 const perkIcons = [FlashyIcon, LogoGradientIcon, SmileyShineIcon];
 
@@ -21,26 +22,25 @@ const labelStyle = "block mb-2 font-medium text-white";
 const inputStyle =
   "w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#01AEA4] focus:outline-none text-gray-800 bg-white";
 
-const SERVICE_ID = process.env.NEXT_PUBLIC_SERVICE_ID!;
-const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
-
 function removeEmojis(text: string): string {
-  return text.replace(
-    /([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])/g,
-    ""
-  ).trim();
+  return text
+    .replace(
+      /([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])/g,
+      ""
+    )
+    .trim();
 }
 
 export default function Partners() {
+  const SERVICE_ID = process.env.NEXT_PUBLIC_SERVICE_ID!;
+  const TEMPLATE_ID = process.env.NEXT_PUBLIC_TEMPLATE_ID!;
+  const PUBLIC_KEY = process.env.NEXT_PUBLIC_PUBLIC_KEY!;
+
   const { locale } = useLocale();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement | null>(null);
   const [sending, setSending] = useState(false);
-  const [result, setResult] = useState<null | { ok: boolean; msg: string }>(
-    null
-  );
-
+  
   const { perks } = translations[locale].partners;
 
   const perksValues = perks.map((item, index) => ({
@@ -51,8 +51,6 @@ export default function Partners() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!formRef.current) return;
-
-    setResult(null);
     setSending(true);
 
     try {
@@ -61,10 +59,10 @@ export default function Partners() {
       });
 
       formRef.current.reset();
-      router.push("/obrigado");
+      router.push("/thanks");
     } catch (err) {
       console.error(err);
-      setResult({ ok: false, msg: "Falha ao enviar. Tente novamente." });
+      toast.error("Falha ao tentar enviar o formulário.")
     } finally {
       setSending(false);
     }
@@ -136,7 +134,7 @@ export default function Partners() {
               {translations[locale].partners.description}
             </p>
             <button
-              className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center max-md:w-[240px]"
+              className="cursor-pointer flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center max-md:w-[240px]"
               style={{
                 background: "linear-gradient(270deg, #5BA09C 0%, #6D03F5 100%)",
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",
@@ -163,7 +161,7 @@ export default function Partners() {
             <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18 max-sm:hidden">
               {translations[locale].partners.join.title}
             </h2>
-             <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18 max-sm:text-5xl max-sm:text-center min-sm:hidden">
+            <h2 className="text-[64px] font-bold mb-4 text-tertiaryText leading-18 max-sm:text-5xl max-sm:text-center min-sm:hidden">
               {removeEmojis(translations[locale].partners.join.title)}
             </h2>
             <p className="text-tertiaryText opacity-60 text-start pr-12 max-sm:text-center">
@@ -205,12 +203,13 @@ export default function Partners() {
             </div>
             <div>
               <label htmlFor="email" className={labelStyle}>
-                {translations[locale].partners.join.form.email}
+                {translations[locale].partners.join.form.email} *
               </label>
               <input
                 id="email"
                 type="text"
                 name="email"
+                required
                 placeholder="E-mail"
                 className={inputStyle}
               />

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { Locale } from "../translation";
+import { Locale } from "@/app/translation";
 
 const LocaleContext = createContext({
   locale: "ptBr" as Locale,

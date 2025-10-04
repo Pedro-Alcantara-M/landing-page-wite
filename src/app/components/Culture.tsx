@@ -6,7 +6,7 @@ import GlobalIcon from "@/assets/global.svg";
 import CollaborationIcon from "@/assets/collaboration.svg";
 import Image from "next/image";
 import { translations } from "../translation";
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
 
 export const cultureIcons = [
   ExcellenceIcon,

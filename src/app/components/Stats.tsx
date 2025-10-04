@@ -1,4 +1,4 @@
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
 import { translations } from "../translation";
 
 const cardContainerStyle =

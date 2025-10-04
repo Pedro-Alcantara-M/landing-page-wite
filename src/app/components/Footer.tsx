@@ -4,7 +4,7 @@ import InstagramIcon from "@/assets/instagram.svg";
 import GooglePlayIcon from "@/assets/google-play.svg";
 import AppleIcon from "@/assets/apple.svg";
 import { translations } from "../translation";
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
 
 export default function Footer() {
   const { locale } = useLocale();

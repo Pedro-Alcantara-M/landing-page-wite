@@ -7,7 +7,7 @@ import Partners from "@/app/components/Partners";
 import Stats from "@/app/components/Stats";
 import WhyChoose from "@/app/components/WhyChoosen";
 import { Carousel } from "./components/ui/carousel";
-import { LocaleProvider } from "./context/useLocale";
+import { LocaleProvider } from "@/context/useLocale";
 
 export default function Home() {
 
@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <main>
       <LocaleProvider>
-        <Carousel opts={{ loop: true, startIndex: 2 }}>
+        <Carousel draggable="false" opts={{ loop: true }}>
           <Hero />
           <WhyChoose />
           <About />

@@ -7,7 +7,7 @@ import ArrowGradientIcon from "@/assets/arrow-gradient.svg";
 import ChartIcon from "@/assets/chart.svg";
 import Image from "next/image";
 import { translations } from "../translation";
-import { useLocale } from "../context/useLocale";
+import { useLocale } from "@/context/useLocale";
 
 const icons = [InnovationIcon, SecurityIcon, EcosystemIcon, GrowthIcon];
 
@@ -65,19 +65,16 @@ export default function WhyChoose() {
         </div>
         <div className="pl-6 rounded-xl text-white flex flex-col  flex-wrap gap-6 max-xl:flex-row max-xl:items-center max-xl: justify-center max-xl:mt-30">
           <div
-            className="relative rounded-3xl w-[340px] h-[340px]"
+            className="relative rounded-3xl w-[340px] h-[340px] max-sm:h-[250px]"
             style={{
               background: "linear-gradient(180deg, #6D03F5 0%, #5BA09C 100%)",
             }}
           >
-            <div className="absolute -top-16.5 -left-6 w-[600px] h-[600px]">
+            <div className="absolute -top-16.5 -left-6 w-[600px] h-[600px] max-sm:-top-28">
               <Image
                 src={RocketSVG}
                 alt="Rocket icon"
-                style={{
-                  width: "422px",
-                  height: "412px",
-                }}
+                className="w-[422px] h-[412px] max-sm:w-[330px]"
               />
             </div>
           </div>
@@ -92,7 +89,7 @@ export default function WhyChoose() {
             </p>
 
             <button
-              className="flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center text-white"
+              className="cursor-pointer flex flex-row justify-between items-center w-[276px] px-6 py-3.5 rounded-full text-base font-semibold text-center text-white"
               style={{
                 background: "linear-gradient(270deg, #5BA09C 0%, #6D03F5 100%)",
                 boxShadow: "0px 4px 20px 0px #FFFFFF1A",
